@@ -1,0 +1,320 @@
+:root {
+  --page-max: 1200px;
+  --gutter: 24px;
+  --card-w: 300px;
+  --card-gap: 20px;
+  --cards-visible: 4;
+}
+
+/* ===== Google Fonts Import ===== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+.container {
+  width: min(var(--page-max), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+html, body {
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* ===== Navigation Bar ===== */
+
+/* Style the navigation bar */
+.navbar {
+  display: flex; /* Create a flexible container */
+  justify-content: space-between; /* Space items apart */
+  align-items: center; /* Vertically center items */
+  padding: 15px 20px; /* Add padding */
+  background: rgba(0, 113, 197, 0.95); /* Intel blue background */
+  position: relative; /* For positioning */
+  z-index: 100; /* Keep nav on top */
+}
+
+/* Style the nav logo image */
+.nav-logo {
+  width: 60px; /* Set logo width */
+  height: auto; /* Maintain aspect ratio */
+  transition: opacity 0.3s ease; /* Smooth fade effect */
+}
+
+/* Style the navigation menu */
+.nav-menu {
+  display: flex; /* Create a horizontal menu */
+  list-style: none; /* Remove bullet points */
+  gap: 30px; /* Space between menu items */
+  margin: 0; /* Remove default margin */
+  padding: 0; /* Remove default padding */
+}
+
+/* Style navigation links */
+.nav-menu a {
+  font-family: 'Inter', sans-serif; /* Use Inter for body text */
+  color: #FFFFFF; /* White text */
+  text-decoration: none; /* Remove underline */
+  font-size: 1em; /* Regular size */
+  font-weight: 500; /* Medium weight */
+  transition: opacity 0.3s ease; /* Smooth fade effect */
+}
+
+.nav-menu a:hover {
+  opacity: 0.8; /* Slightly transparent on hover */
+}
+
+/* ===== Header / Hero Section ===== */
+
+/* Style the header with a darker blue background (Intel blue) */
+header {
+  width: 100%;
+  position: relative;
+  text-align: center;
+  padding: 55px 20px 90px;
+  color: white;
+
+  /* Gradient base */
+  background: radial-gradient(1200px 600px at 50% 20%,
+    rgba(255,255,255,0.16) 0%,
+    rgba(255,255,255,0) 55%),
+    linear-gradient(135deg, #0057a6 0%, #0071C5 45%, #003b73 100%);
+
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1; /* Ensure content is above background effects */
+  text-align: center;
+  padding-top: 30px;
+}
+
+/* Style the main heading */
+header h1, section h2, section h3 {
+  font-family: 'Space Grotesk', sans-serif; /* Use Space Grotesk for headings */
+  margin-top: 40px; /* Add space above the heading */
+  margin-bottom: 30px; /* Add space below the heading */
+  font-size: 4em; /* Make heading larger */
+  color: #FFFFFF; /* White text */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Add shadow for depth */
+  padding-bottom: 30px; /* Add space before the line */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4); /* Soft white line */
+}
+
+/* Style the subheading paragraph */
+body, section p, header p {
+  font-family: 'Inter', sans-serif; /* Use Inter for body text */
+  font-size: 1.1em; /* Slightly larger text */
+  color: #FFFFFF; /* White text */
+  margin-left: auto; /* Center it */
+  margin-right: auto; /* Center it */
+}
+
+img {
+  max-width: 250px;
+  height: auto;
+}
+
+/* ===== Timeline Cards Section ===== */
+
+/* Style the section to create a horizontal scroll container */
+section {
+  display: flex; /* Create a flexible container */
+  flex-direction: row; /* Arrange cards horizontally on large screens */
+  overflow-x: auto; /* Enable horizontal scrolling on large screens */
+  overflow-y: hidden; /* Hide vertical scrollbar */
+  gap: 20px; /* Add space between cards */
+  padding: 40px 20px; /* Add padding around the cards */
+  background-color: #f5f5f5; /* Light background */
+}
+
+/* Style each card */
+section div {
+  flex: 0 0 300px; /* Set fixed card width (300px), don't shrink or grow */
+  background-color: #FFFFFF; /* White background for cards */
+  border-radius: 8px; /* Rounded corners */
+  padding: 20px; /* Add padding inside each card */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+  text-align: center; /* Center content in each card */
+  transition: transform 0.3s ease; /* Smooth animation for scale effect */
+  cursor: pointer; /* Show that card is interactive */
+  position: relative; /* Allow absolute positioning of overlay */
+}
+
+/* ===== Responsive Design (Tablets and Smaller) ===== */
+
+@media (max-width: 1024px) {
+  /* On tablets, keep horizontal scroll but reduce card width */
+  section div {
+    flex: 0 0 280px; /* Slightly smaller cards */
+  }
+}
+
+@media (max-width: 768px) {
+  /* On smaller tablets and phones, stack cards vertically */
+  section {
+    flex-direction: column; /* Stack cards vertically */
+    overflow-x: visible; /* No horizontal scrolling */
+    overflow-y: auto; /* Enable vertical scrolling if needed */
+    max-height: 600px; /* Limit height to encourage scrolling */
+  }
+
+  section div {
+    flex: 1 1 auto; /* Allow cards to fill available space */
+    width: 100%; /* Full width on mobile */
+  }
+}
+
+/* Scale up card on hover and focus */
+section div:hover,
+section div:focus {
+  transform: scale(1.05); /* Increase size by 5% */
+}
+
+/* Style the year heading in each card */
+section h2 {
+  font-family: 'Integral CF', sans-serif; /* Use Integral CF */
+  font-size: 2em; /* Large year text */
+  color: #0071C5; /* Intel blue */
+  margin: 0 0 10px 0; /* Remove default margins, add bottom space */
+}
+
+/* Style the title heading in each card */
+section h3 {
+  font-family: 'Integral CF', sans-serif; /* Use Integral CF */
+  font-size: 1.3em; /* Medium title text */
+  color: #333333; /* Dark gray */
+  margin: 0 0 15px 0; /* Remove default margins, add bottom space */
+}
+
+/* Style card images */
+section img {
+  max-width: 100%; /* Make images fit within card */
+  height: auto; /* Maintain aspect ratio */
+  margin-bottom: 15px; /* Add space below image */
+  border-radius: 4px; /* Slightly rounded corners */
+}
+
+/* Style paragraph text in cards */
+section p {
+  font-family: 'Inter', sans-serif; /* Use Inter for body text */
+  font-size: 0.95em; /* Slightly smaller text for cards */
+  color: #555555; /* Medium gray text */
+  margin: 0; /* Remove default margin */
+  line-height: 1.5; /* Better readability */
+  opacity: 0; /* Hide paragraph by default */
+  transition: opacity 0.3s ease; /* Smooth fade in/out */
+  position: absolute; /* Position as overlay */
+  top: 0; /* Fill the card */
+  left: 0; /* Fill the card */
+  right: 0; /* Fill the card */
+  bottom: 0; /* Fill the card */
+  padding: 20px; /* Match card padding */
+  border-radius: 8px; /* Match card border radius */
+  background-color: rgba(255, 255, 255, 0.95); /* Semi-transparent white */
+  display: flex; /* Center content vertically */
+  align-items: center; /* Center content vertically */
+  justify-content: center; /* Center content horizontally */
+}
+
+/* Show paragraph on card hover and focus */
+section div:hover p,
+section div:focus p {
+  opacity: 1; /* Fade in the paragraph */
+}
+
+.hero-actions {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background: white;
+  color: #0057a6;
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.14);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* .kicker {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+} */
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: -200px;
+  background: radial-gradient(circle at 20% 10%, rgba(0, 255, 200, 0.12), transparent 40%),
+              radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.10), transparent 45%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+header h1 {
+  font-size: clamp(2.2rem, 4vw + 1rem, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 55px 0 18px;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+header p {
+  font-size: clamp(1rem, 0.6vw + 0.9rem, 1.2rem);
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+/* ===== Footer ===== */
+
+footer {
+  background-color: #1a1a1a; /* Dark background */
+  padding: 40px 20px; /* Add padding */
+  text-align: center; /* Center text */
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+}
+
+footer p {
+  font-family: 'Inter', sans-serif; /* Use Inter for body text */
+  color: #999999; /* Light gray text */
+  font-size: 0.9em; /* Slightly smaller text */
+  margin: 0; /* Remove default margin */
+}
+
