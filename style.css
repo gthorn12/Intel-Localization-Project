@@ -302,6 +302,35 @@ header p {
   opacity: 0.92;
 }
 
+/* ===== Column Section Headers ===== */
+
+.column-header {
+  color: #0071C5; /* Intel blue */
+  font-weight: bold;
+}
+
+.section-header {
+  color: #0071C5; /* Intel blue */
+  font-weight: bold;
+}
+
+.learn-more-button:hover {
+  background-color: #1A84D9; /* Slightly lighter Intel blue on hover */
+}
+
+.learn-more-button {
+  background-color: #0071C5; /* Intel blue */
+  color: white; /* White text */
+  border: none; /* Remove default border */
+  padding: 10px 20px; /* Add padding */
+  border-radius: 8px; /* Rounded corners */
+  font-family: 'Inter', sans-serif; /* Use Inter for body text */
+  font-size: 0.95em; /* Slightly smaller text */
+  font-weight: 600; /* Semi-bold */
+  cursor: pointer; /* Show pointer on hover */
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+}
+
 /* ===== Footer ===== */
 
 footer {
@@ -316,5 +345,69 @@ footer p {
   color: #999999; /* Light gray text */
   font-size: 0.9em; /* Slightly smaller text */
   margin: 0; /* Remove default margin */
+}
+
+/* ===== Footer link contrast + focus ===== */
+footer a {
+  color: #E6F2FF;              /* very light blue-white */
+  text-decoration: underline;  /* keeps it obviously a link */
+  text-underline-offset: 3px;
+}
+
+footer a:hover {
+  color: #FFFFFF;
+}
+
+footer a:focus-visible {
+  outline: 3px solid #F5FF64;  /* your yellow accent */
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===== Hero Carousel ===== */
+
+#intelHeroCarousel {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+#intelHeroCarousel img {
+  border-radius: 12px;
+  max-height: 420px;
+  object-fit: cover;
+  max-width: 100%;
+  width: auto;
+}
+
+/* Make entire slide clickable */
+.carousel-link {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Overlay text */
+.carousel-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  border-radius: 12px;
+}
+
+/* Show overlay on hover + keyboard focus */
+.carousel-link:hover .carousel-overlay,
+.carousel-link:focus-visible .carousel-overlay {
+  opacity: 1;
 }
 

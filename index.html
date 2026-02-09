@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
   <!-- Navigation Menu -->
   <nav class="navbar">
     <img src="img/intel-header-logo.svg" alt="Intel Logo" class="nav-logo" />
@@ -39,8 +41,68 @@
       </div>
 
     </div>
+    <!-- ===== Hero Carousel ===== -->
+<div id="intelHeroCarousel"
+     class="carousel slide mt-5"
+     data-bs-ride="carousel">
+
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <a href="https://newsroom.intel.com/client-computing/postcard-ces-2026-intel-launches-series-3-cpus-with-200-laptop-designs"
+         class="carousel-link">
+        <img src="img/ces.jpg" class="d-block w-100" alt="Intel at CES 2026">
+        <div class="carousel-overlay">
+          See the latest news from Intel at CES 2026.
+        </div>
+      </a>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <a href="https://newsroom.intel.com/intel-foundry/burning-buildings-pave-the-way-to-advances-in-ai"
+         class="carousel-link">
+        <img src="img/quote.jpg" class="d-block w-100"
+             alt="Rajiv Mongia, Intel Foundry">
+        <div class="carousel-overlay">
+          Get into the mind of Rajiv Mongia, the senior principal engineer and
+          leader of the Thermal Core Competency Group, Intel Foundry.
+        </div>
+      </a>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <a href="https://newsroom.intel.com/tech101/explaining-common-chip-terms"
+         class="carousel-link">
+        <img src="img/tech101.jpg" class="d-block w-100"
+             alt="Semiconductor manufacturing concepts">
+        <div class="carousel-overlay">
+          Unfamiliar with chip manufacturing? Get the latest hip semiconductor jargon!
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button"
+          data-bs-target="#intelHeroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+
+  <button class="carousel-control-next" type="button"
+          data-bs-target="#intelHeroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
   </header>
 
+<main id="main-content">
   <!-- Timeline Cards Section -->
   <section id="timeline">
 
@@ -153,10 +215,143 @@
     </div>
   </section>
   <p>Scroll to view timeline | Hover over cards to learn more!</p>
+<!-- ===== Three-Column Info Section (Bootstrap Grid) ===== -->
+<div id="highlights" class="py-5 bg-light">
+  <div class="container">
+    <!-- Section title -->
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2 class="mb-2 section-header">Highlights</h2>
+        <p class="text-muted mb-0">
+          Three key themes that support Intel’s sustainability journey.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3-column responsive grid -->
+    <div class="row g-4">
+      <!-- Column 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="p-4 h-100 bg-white rounded-3 shadow-sm text-end">
+          <h2 class="h5 mb-2 column-header">
+            <svg class="column-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M14.5 9.5l-1.7 5.1-5.1 1.7 1.7-5.1 5.1-1.7z"></path>
+              <path d="M12 3v2"></path>
+              <path d="M12 19v2"></path>
+              <path d="M3 12h2"></path>
+              <path d="M19 12h2"></path>
+            </svg>
+            RISE Strategy
+          </h2>
+          <p class="mb-0 text-secondary">
+            Under its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy, 
+            Intel sets ambitious 2030 goals, including driving industry-wide 
+            progress on climate action, water stewardship, and waste reduction.
+          </p>
+          <button class="btn-primary mt-3 learn-more-button" onclick="window.location.href='https://www.intel.com/content/www/us/en/corporate-responsibility/corporate-responsibility.html'">Learn More</button>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="p-4 h-100 bg-white rounded-3 shadow-sm text-end">
+          <h2 class="h5 mb-2 column-header">
+            <svg class="column-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6l8-4z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            Commitment
+          </h2>
+          <p class="mb-0 text-secondary">
+            In 2022, Intel pledged to achieve net-zero greenhouse gas emissions (Scope 1 and 2)
+            by 2040. This commitment builds on decades of environmental initiatives and 
+            partnerships across the semiconductor industry.
+          </p>
+          <button class="btn-primary mt-3 learn-more-button" onclick="window.location.href='https://www.intel.com/content/www/us/en/corporate-responsibility/corporate-responsibility.html'">Learn More</button>
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="p-4 h-100 bg-white rounded-3 shadow-sm text-end">
+          <h2 class="h5 mb-2 column-header">
+            <svg class="column-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <!-- Droplet -->
+              <path d="M12 2s6 6.2 6 11a6 6 0 1 1-12 0c0-4.8 6-11 6-11z"></path>
+              <!-- Circular arrows (simple recycle vibe) -->
+              <path d="M7 20a5.5 5.5 0 0 1-2-4.2"></path>
+              <path d="M5 15l-1.5 1.5L2 15"></path>
+              <path d="M17 20a5.5 5.5 0 0 0 2-4.2"></path>
+              <path d="M19 15l1.5 1.5L22 15"></path>
+            </svg>
+            Water &amp; Waste
+          </h2>
+          <p class="mb-0 text-secondary">
+            Intel conserves billions of gallons of water annually and 
+            collaborates with local communities to restore watersheds.
+            Intel also upcycles and recycles materials to reduce waste and 
+            advance a circular economy.
+          </p>
+          <button class="btn-primary mt-3 learn-more-button" onclick="window.location.href='https://www.intel.com/content/www/us/en/corporate-responsibility/corporate-responsibility.html'">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Newsletter Subscription Section ===== -->
+<div id="newsletter" class="py-5 bg-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6 text-end">
+
+        <h2 class="h4 mb-3 column-header">
+          Subscribe to Intel's Sustainability Newsletter
+        </h2>
+
+        <p class="text-secondary mb-4">
+          Stay informed about Intel's progress on climate action, water stewardship,
+          and responsible manufacturing.
+        </p>
+
+        <form>
+          <div class="mb-3">
+            <label for="email" class="form-label">
+              Email address
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="you@example.com"
+              required
+            >
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2024 Intel Sustainability Timeline. Created by Grady Horn.</p>
+    <p>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Contact</a>
+      &copy; 2024 Intel Sustainability Timeline. Created by Grady Horn.</p>
   </footer>
+<script src="rtl-watch.js"></script>
 </body>
 </html>
